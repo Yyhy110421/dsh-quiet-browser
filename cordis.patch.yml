@@ -1,0 +1,10 @@
+# dsh-quiet-browser 组合包补丁：插入静默浏览插件行。
+# 配置项（都可省略）：
+#   enabled: true | false   是否启用（也可在 设置 → 静默浏览 改）
+#   pollMs: 200             守护进程兜底轮询间隔（毫秒）
+- insert:
+    - id: quiet-browser
+      name: 'dsh-quiet-browser'
+      config:
+        enabled: true
+        pollMs: 200
