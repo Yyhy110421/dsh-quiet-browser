@@ -1,23 +1,8 @@
 # 静默浏览 · dsh-quiet-browser
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D4.svg)](#已知限制)
-[![DSH plugin](https://img.shields.io/badge/DSH-plugin-4B32C3.svg)](https://github.com/Yyhy110421)
+给 [DeepSeek Harness](https://github.com/deepseek-ai) 用的窗口行为插件：**DSH 的内置浏览器继续工作，但不再盖住你正在用的窗口，也不抢键盘焦点。**
 
-**DSH 的内置浏览器照常干活——加载页面、点击、执行 JS、截图全都不受影响——但它的窗口不会盖住你的屏幕，也不会抢走键盘焦点。**
-
-一句话：让 AI 在后台干活，别把你的窗口顶下去。
-
-- 只处理标题以 `dsh-browser` 开头的窗口；DSH 主窗口、微信、你开的 Chrome / Edge 一概不碰
-- Win32 层面解决：`WS_EX_NOACTIVATE` + `HWND_BOTTOM`，不注入 DSH，不修改 `dsh-builtin-browser`
-- 设置页可随时启用 / 暂停，暂停即恢复正常窗口行为，方便手动接管或处理验证码
-- 仅 Windows · MIT · 宿主侧零第三方依赖
-
-## 为什么需要它
-
-DSH 的浏览器工具需要一个真实窗口来加载页面。这个窗口默认会弹到最前，于是你正在打字的时候，屏幕被它顶下去，键盘焦点也跟着走了。
-
-静默浏览在后台盯着这个窗口，把它按到所有窗口的最底层，并改成「不激活」窗口：页面照常加载、点击、执行 JS、截图，只是它不再打扰你。
+DSH 的浏览器工具需要一个真实窗口来加载页面。这个窗口默认会弹到最前；静默浏览在后台盯着它，把它按到所有窗口的最底层，并改成“不激活”窗口。
 
 ## 能力
 
@@ -26,7 +11,7 @@ DSH 的浏览器工具需要一个真实窗口来加载页面。这个窗口默�
 - 不抢焦点：浏览器窗口不会成为前台窗口，你继续在原窗口里打字。
 - 不遮挡：窗口被压到 HWND_BOTTOM，任何普通窗口都在它上面。
 - 设置界面：**DSH 设置 → 静默浏览**，可随时启用 / 暂停。
-- 暂停后会清掉「不激活」样式，浏览器恢复普通行为，方便你手动接管或处理验证码。
+- 暂停后会清掉“不激活”样式，浏览器恢复普通行为，方便你手动接管或处理验证码。
 
 ## 安装
 
@@ -72,13 +57,9 @@ DSH 的浏览器工具需要一个真实窗口来加载页面。这个窗口默�
 - 截图优先走 CDP；窗口被遮挡时 Electron 原生 capturePage 可能失败，插件会自动回退。实测 dsh_browser_screenshot 正常。
 - 仅 Windows。
 
-## 相关插件
-
-- [dsh-sidebar-fold](https://github.com/Yyhy110421/dsh-sidebar-fold) —— 侧栏折叠：一键收起工作区上方那一整块入口。
-
 ## 开发
 
-    # 查看当前目标窗口与「不激活」状态
+    # 查看当前目标窗口与“不激活”状态
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File lib/quiet-browser.ps1 -Action status
 
     # 前台运行守护进程（Ctrl+C 退出）
