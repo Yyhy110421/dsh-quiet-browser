@@ -49,6 +49,12 @@ DSH 的浏览器工具需要一个真实窗口来加载页面。这个窗口默�
 
 **不修改 dsh-builtin-browser，也不修改 DSH 本体。**
 
+## 安全
+
+设置页读写的 /quiet-browser/settings 路由按 DSH 的准入策略注册：`auth: 'required'`，只有已认证的所有者（`peer.principal.kind === 'owner'`）能读写，其余请求一律 403；插件不开放额外端口，也不接受跨站写入。
+
+要求 **DSH ≥ 0.2.3**（该版本起 WebServer 路由支持 `auth` 准入策略）。
+
 ## 已知限制
 
 - Windows 创建浏览器窗口的一瞬间可能仍有一帧闪动；守护进程会在窗口显示后立即压回去。若你实测仍明显，请开 issue。
