@@ -1,6 +1,6 @@
 {
   "name": "dsh-quiet-browser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "静默浏览：让 DSH 的内置浏览器窗口留在其他窗口下面，不抢焦点、不遮挡。",
   "type": "module",
@@ -41,6 +41,7 @@
   "author": "Yyhy110421",
   "license": "MIT",
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.3"
   }
 }
